@@ -1,0 +1,289 @@
+.admin-dashboard {
+  padding: 2rem 0;
+  margin-top: 80px;
+}
+
+.admin-title {
+  color: #333;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.admin-subtitle {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-card {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgb(20, 121, 108);
+  margin: 1rem 0;
+}
+
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.shipped {
+  background-color: #cce5ff;
+  color: #6f4e37;
+}
+
+.inventory-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.inventory-item:last-child {
+  border-bottom: none;
+}
+
+.item-name {
+  font-weight: 500;
+}
+
+.item-stock {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.low {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.in-stock {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.out-of-stock {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Admin Layout Styles */
+.admin-layout {
+  min-height: 100vh;
+}
+
+.admin-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 16px 0;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.trigger-button {
+  padding: 0 24px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin-left: 16px;
+}
+
+.sidebar-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.logout-button {
+  width: 100%;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.logout-button:hover {
+  color: #ff4d4f;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Dashboard Styles */
+.dashboard-stats {
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stat-card .ant-card-head {
+  background-color: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.stat-description {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* Product Management Styles */
+.product-actions {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-input {
+  width: 300px;
+}
+
+.product-form-item {
+  margin-bottom: 16px;
+}
+
+.product-image-preview {
+  width: 100%;
+  max-width: 200px;
+  margin-top: 8px;
+  border-radius: 4px;
+}
+
+.product-image-upload {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.action-buttons .ant-btn {
+  margin-right: 8px;
+}
+
+.product-table-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .search-input {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .product-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-actions .ant-btn {
+    margin-top: 8px;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+
+.loading-container p {
+  margin-top: 16px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.error-message {
+  background-color: #fff2f0;
+  border: 1px solid #ffccc7;
+  padding: 16px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  color: #ff4d4f;
+}
+
+.stat-card .ant-statistic-title {
+  color: #7a5c4d;
+  font-weight: 600;
+}
+
+.recent-orders-card .ant-card-head-title {
+  font-weight: 600;
+  color: #6f4e37;
+}
+
+.admin-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 20px;
+  background-color: #3b2f2f;
+  color: #fff7ec;
+  margin-bottom: 1rem;
+}
+
+.logout-button:hover {
+  color: #ffccc7 !important;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+}
+
+.header-title {
+  font-weight: 600;
+  color: #5c3c2e;
+}
