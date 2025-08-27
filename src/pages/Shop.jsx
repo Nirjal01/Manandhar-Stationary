@@ -1,53 +1,46 @@
-
-import { Col, Container, Row } from "react-bootstrap"
-import FilterSelect from "../components/FilterSelect"
-import SearchBar from "../components/SeachBar/SearchBar"
-import { Fragment, useState, useEffect } from "react"
-import ShopList from "../components/ShopList"
-import Banner from "../components/Banner/Banner"
-import useWindowScrollToTop from "../hooks/useWindowScrollToTop"
-import { fetchProducts } from "../services/api"
+import { Col, Container, Row } from "react-bootstrap";
+import FilterSelect from "../components/FilterSelect";
+import SearchBar from "../components/SeachBar/SearchBar";
+import { Fragment, useState, useEffect } from "react";
+import ShopList from "../components/ShopList";
+import Banner from "../components/Banner/Banner";
+import useWindowScrollToTop from "../hooks/useWindowScrollToTop";
+import { fetchProducts } from "../services/api";
 
 const Shop = () => {
-  const [allProducts, setAllProducts] = useState([])
-  const [filterList, setFilterList] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [allProducts, setAllProducts] = useState([]);
+  const [filterList, setFilterList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchProductData = async () => {
       try {
-        setLoading(true)
-        const products = await fetchProducts()
-        setAllProducts(products)
-
-        // Initialize with a default filter if needed
-        // or use all products if no default filter is required
-        const initialFiltered = products.filter((item) => item.category === "sofa")
-        setFilterList(initialFiltered.length > 0 ? initialFiltered : products)
-
-        setLoading(false)
+        setLoading(true);
+        const products = await fetchProducts();
+        setAllProducts(products);
+        // Initially set the filter list to ALL products,
+        // so the user sees everything by default.
+        setFilterList(products);
+        setLoading(false);
       } catch (err) {
-        console.error("Error fetching products:", err)
-        setError("Failed to load products. Please try again later.")
-        setLoading(false)
+        console.error("Error fetching products:", err);
+        setError("Failed to load products. Please try again later.");
+        setLoading(false);
       }
-    }
+    };
 
-    fetchProductData()
-  }, [])
+    fetchProductData();
+  }, []);
 
-  // Update FilterSelect and SearchBar to work with the new data source
-  // You might need to pass allProducts to these components
-
-  useWindowScrollToTop()
+  useWindowScrollToTop();
 
   if (loading) {
-    return <div className="loading">Loading products...</div>
+    return <div className="loading">Loading products...</div>;
   }
 
   if (error) {
-    return <div className="error">{error}</div>
+    return <div className="error">{error}</div>;
   }
 
   return (
@@ -69,8 +62,7 @@ const Shop = () => {
         </Container>
       </section>
     </Fragment>
-  )
-}
+  );
+};
 
 export default Shop;
-
