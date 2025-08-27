@@ -1,5 +1,3 @@
-"use client"
-
 import { useState, useEffect } from "react"
 import {
   Table,
@@ -71,6 +69,7 @@ const ProductManagement = () => {
       productName: product.productName,
       category: product.category,
       price: product.price,
+      amount: product.amount || 0,
       discount: product.discount || 0,
       imgUrl: product.imgUrl,
       shortDesc: product.shortDesc,
@@ -89,24 +88,18 @@ const ProductManagement = () => {
       setSubmitting(true)
 
       if (editingProduct) {
-        // Update existing product
         const updatedProduct = await updateProductApi(editingProduct.id, {
           ...editingProduct,
           ...values,
         })
-
         setProducts(products.map((p) => (p.id === updatedProduct.id ? updatedProduct : p)))
-
         message.success("Product updated successfully")
       } else {
-        // Add new product
-        // Generate a new ID if needed (JSON server will do this automatically)
         const newProduct = await addProductApi({
           ...values,
           avgRating: 0,
           reviews: [],
         })
-
         setProducts([...products, newProduct])
         message.success("Product added successfully")
       }
@@ -159,6 +152,7 @@ const ProductManagement = () => {
       title: "Image",
       dataIndex: "imgUrl",
       key: "imgUrl",
+      responsive: ["lg"],
       render: (imgUrl) => <img src={imgUrl || "/placeholder.svg"} alt="Product" className="product-table-image" />,
     },
     {
@@ -171,6 +165,7 @@ const ProductManagement = () => {
       title: "Category",
       dataIndex: "category",
       key: "category",
+      responsive: ["md"],
       filters: [
         { text: "Writing", value: "Writing" },
         { text: "Paper Products", value: "Paper Products" },
@@ -188,9 +183,16 @@ const ProductManagement = () => {
       render: (price) => `Nrs.${price?.toFixed(2)}`,
     },
     {
+      title: "Quantity",
+      dataIndex: "amount",
+      key: "amount",
+      sorter: (a, b) => a.amount - b.amount,
+    },
+    {
       title: "Discount",
       dataIndex: "discount",
       key: "discount",
+      responsive: ["md"],
       render: (discount) => (discount ? `${discount}%` : "-"),
     },
     {
@@ -240,7 +242,7 @@ const ProductManagement = () => {
           <p>Loading products...</p>
         </div>
       ) : (
-        <Table columns={columns} dataSource={filteredProducts} rowKey="id" pagination={{ pageSize: 10 }} />
+        <Table columns={columns} dataSource={filteredProducts} rowKey="id" pagination={{ pageSize: 10 }} scroll={{ x: 'max-content' }} />
       )}
 
       <Modal
@@ -277,7 +279,7 @@ const ProductManagement = () => {
           </Form.Item>
 
           <Row gutter={16}>
-            <Col span={12}>
+            <Col xs={24} md={8}>
               <Form.Item
                 name="price"
                 label="Price"
@@ -294,7 +296,24 @@ const ProductManagement = () => {
                 />
               </Form.Item>
             </Col>
-            <Col span={12}>
+            <Col xs={24} md={8}>
+              <Form.Item
+                name="amount"
+                label="Quantity in Stock"
+                rules={[{ required: true, message: "Please enter quantity" }]}
+                className="product-form-item"
+              >
+                {/* **MODIFIED: Add max prop to prevent exceeding stock** */}
+                <InputNumber
+                  min={0}
+                  // Set max value based on the original product's amount when editing
+                  max={editingProduct ? editingProduct.amount : Infinity}
+                  style={{ width: "100%" }}
+                  placeholder="0"
+                />
+              </Form.Item>
+            </Col>
+            <Col xs={24} md={8}>
               <Form.Item name="discount" label="Discount (%)" className="product-form-item">
                 <InputNumber
                   min={0}
